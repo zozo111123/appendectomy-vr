@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appendectomy VR</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
+<style>
+  :root { --bg: #071014; --ink: #eef6f7; --muted: #9fb6bb; --accent: #5fc7d2; --line: rgba(95,199,210,.28); }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.55 Heebo, "Segoe UI", sans-serif; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+  #start { position: fixed; inset: 0; z-index: 10; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+           background: radial-gradient(ellipse at 70% 30%, #0f2a31 0%, #071014 70%); }
+  #start .hero { position: relative; background: url(tex/hero.jpg) center / cover no-repeat; min-height: 100%; }
+  #start .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,16,20,0) 55%, rgba(7,16,20,1) 100%); }
+  html[dir="ltr"] #start .hero::after { background: linear-gradient(270deg, rgba(7,16,20,0) 55%, rgba(7,16,20,1) 100%); }
+  #start .side { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 48px clamp(20px, 5vw, 72px); }
+  .eyebrow { color: var(--accent); font-weight: 500; letter-spacing: .04em; font-size: 15px; }
+  #start h1 { font-weight: 700; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.08; margin: 0; }
+  #start p { margin: 0; color: var(--muted); max-width: 560px; font-size: 18px; }
+  .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 620px; }
+  .chip { border: 1px solid var(--line); background: rgba(95,199,210,.06); border-radius: 14px; padding: 12px 14px; }
+  .chip b { display: block; font-size: 16px; color: var(--ink); }
+  .chip span { font-size: 13px; color: var(--muted); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .go { font: inherit; font-weight: 700; font-size: 20px; padding: 14px 44px; border-radius: 999px; border: 0; background: var(--accent); color: #04191d; cursor: pointer; box-shadow: 0 8px 30px rgba(95,199,210,.25); }
+  .go:disabled { opacity: .45; cursor: wait; box-shadow: none; }
+  .ghost { font: inherit; font-size: 16px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(238,246,247,.35); background: transparent; color: var(--ink); cursor: pointer; }
+  #vr-slot button { font: inherit !important; font-size: 18px !important; padding: 12px 28px !important; border-radius: 999px !important; }
+  .note { font-size: 13px; color: #7f969b; max-width: 600px; }
+  .go:focus-visible, .ghost:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (max-width: 860px) { #start { grid-template-columns: 1fr; } #start .hero { min-height: 34vh; } #start .hero::after { background: linear-gradient(180deg, rgba(7,16,20,0) 50%, rgba(7,16,20,1) 100%); } .chips { grid-template-columns: 1fr; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="start">
+  <div class="hero" role="img" aria-label=""></div>
+  <div class="side">
+    <div class="eyebrow" data-he="סימולטור כירורגי · VR ומחשב" data-en="Surgical simulator · VR and desktop">סימולטור כירורגי · VR ומחשב</div>
+    <h1 data-he="כריתת תוספתן פתוחה" data-en="Open appendectomy">כריתת תוספתן פתוחה</h1>
+    <p data-he="שלושה חתכים אמיתיים, כל אחד בוחר המתלמד בעצמו ומקבל ציון מדויק: חתך העור מעל נקודת מקברני, פתיחת האפונורוזיס וכריתת התוספתן." data-en="Three real cuts, each placed by the trainee and scored precisely: the skin incision over McBurney's point, opening the aponeurosis and dividing the appendix.">שלושה חתכים אמיתיים, כל אחד בוחר המתלמד בעצמו ומקבל ציון מדויק: חתך העור מעל נקודת מקברני, פתיחת האפונורוזיס וכריתת התוספתן.</p>
+    <div class="chips">
+      <div class="chip"><b data-he="3 חתכים בציון" data-en="3 scored cuts">3 חתכים בציון</b><span data-he="מיקום, כיוון ואורך" data-en="position, direction, length">מיקום, כיוון ואורך</span></div>
+      <div class="chip"><b data-he="עדשה אנטומית" data-en="Anatomy lens">עדשה אנטומית</b><span data-he="מה מתחת לעור" data-en="what lies beneath">מה מתחת לעור</span></div>
+      <div class="chip"><b data-he="שאלה והדגמה" data-en="Question and demo">שאלה והדגמה</b><span data-he="לפני ואחרי כל חתך" data-en="before and after each cut">לפני ואחרי כל חתך</span></div>
+    </div>
+    <p id="loading" class="note">...</p>
+    <div class="row"><button id="go" class="go" disabled data-he="להתחיל" data-en="Start">להתחיל</button><span id="vr-slot"></span><button id="lang" class="ghost" data-he="English" data-en="עברית">English</button></div>
+    <p class="note" data-he="לסטודנטים לרפואה · כ-3 דקות · מוצגים חתך עור, רקמות ודימום עדין. במחשב: גרירה על הרקמה = חתך, גרירה מחוצה לה = סיבוב מבט, גלגלת = זום. בקסדה: עמדו, לחצו ENTER VR והחזיקו את ההדק לאורך החתך." data-en="For medical students · about 3 minutes · shows a skin incision, tissue layers and mild bleeding. Desktop: drag on tissue = cut, drag elsewhere = look around, wheel = zoom. Headset: stand, press ENTER VR and hold the trigger along the cut.">לסטודנטים לרפואה · כ-3 דקות · מוצגים חתך עור, רקמות ודימום עדין. במחשב: גרירה על הרקמה = חתך, גרירה מחוצה לה = סיבוב מבט, גלגלת = זום. בקסדה: עמדו, לחצו ENTER VR והחזיקו את ההדק לאורך החתך.</p>
+    <p class="note" data-he="אנטומיה בקוד, טקסטורות וחדר מצילומי AI · מטופל בדיוני · סימולציה לימודית, לא תחליף לאימון בהדרכה · טיוטה לאישור קליני" data-en="Anatomy in code, textures and room from AI photographs · fictional patient · an educational simulation, not a substitute for supervised training · draft for clinical review">אנטומיה בקוד, טקסטורות וחדר מצילומי AI · מטופל בדיוני · סימולציה לימודית, לא תחליף לאימון בהדרכה · טיוטה לאישור קליני</p>
+  </div>
+</div>
+<script type="module" src="sim.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
